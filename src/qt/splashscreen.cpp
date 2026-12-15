@@ -38,7 +38,7 @@ SplashScreen::SplashScreen(const QPixmap &pixmap, Qt::WindowFlags f, bool isTest
     QString blockText       = tr("at Block 1,000,000");
     QString copyDevsText    = QChar(0xA9) + QString(" %1 ").arg(COPYRIGHT_YEAR)
                                 + tr("The Offerings to Cthulhu Developers");
-    QString copyCommText    = QChar(0xA9) + QString(" %1 ").arg(COPYRIGHT_YEAR)
+    QString copyCommText    = QChar(0xA9) + QString(" 2026 ")
                                 + tr("by SubGenius.Finance Community");
     QString taglineText     = tr("SubGenius.Finance: Where Sub-Culture Becomes Capital");
     QString testnetAddText  = tr("[TESTNET]");
