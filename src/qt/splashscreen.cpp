@@ -36,7 +36,7 @@ SplashScreen::SplashScreen(const QPixmap &pixmap, Qt::WindowFlags f, bool isTest
     QString chantText       = QString::fromUtf8("ph\xE2\x80\x99nglui mglw\xE2\x80\x99nafh Cthulhu R\xE2\x80\x99lyeh wgah\xE2\x80\x99nagl fhtagn");
     QString awakensText     = tr("He Awakens.");
     QString blockText       = tr("at Block 1,000,000");
-    QString copyDevsText    = QChar(0xA9) + QString(" %1 ").arg(COPYRIGHT_YEAR)
+    QString copyDevsText    = QChar(0xA9) + QString(" 2013") + QChar(0x2013) + QString("2026 ")
                                 + tr("The Offerings to Cthulhu Developers");
     QString copyCommText    = QChar(0xA9) + QString(" 2026 ")
                                 + tr("by SubGenius.Finance Community");

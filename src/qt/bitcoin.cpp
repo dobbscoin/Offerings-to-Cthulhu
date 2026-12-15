@@ -32,6 +32,12 @@
 
 #include <stdint.h>
 
+#if defined(__linux__)
+#include <stdlib.h>
+#include <string>
+#include <unistd.h>
+#endif
+
 #include <boost/filesystem/operations.hpp>
 #include <QApplication>
 #include <QFile>
@@ -468,6 +474,24 @@ WId BitcoinApplication::getMainWinId() const
 int main(int argc, char *argv[])
 {
     SetupEnvironment();
+
+#if defined(__linux__)
+    // Linux release tarballs bundle an older fontconfig that cannot parse
+    // current distros' /etc/fonts and crashes Qt while loading fonts. When the
+    // tarball ships fontconfig/fonts.conf beside this binary and the user has
+    // not set FONTCONFIG_FILE, use it. Distro builds ship no such file.
+    if (!getenv("FONTCONFIG_FILE")) {
+        char exe[4096];
+        ssize_t n = readlink("/proc/self/exe", exe, sizeof(exe) - 1);
+        if (n > 0) {
+            exe[n] = '\0';
+            std::string conf(exe);
+            conf = conf.substr(0, conf.rfind('/')) + "/fontconfig/fonts.conf";
+            if (access(conf.c_str(), R_OK) == 0)
+                setenv("FONTCONFIG_FILE", conf.c_str(), 0);
+        }
+    }
+#endif
 
     /// 1. Parse command-line options. These take precedence over anything else.
     // Command-line options take precedence:
