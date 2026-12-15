@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Offerings to Cthulhu
+Comment=Offerings (OFF) wallet
+Exec=Offerings-qt
+Icon=offerings
+Terminal=false
+Categories=Office;Finance;

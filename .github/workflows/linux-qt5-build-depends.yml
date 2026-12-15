@@ -181,6 +181,10 @@ jobs:
           # full functional wallet without a second download.
           cp "$BIN_D" "dist/$RELEASE_NAME/Offeringsd"
           cp "$BIN_C" "dist/$RELEASE_NAME/Offerings-cli"
+          # Menu entry + icon, so a Linux install gets the Cthulhu coin, not a blank or Bitcoin icon.
+          cp share/offerings-qt.desktop "dist/$RELEASE_NAME/offerings-qt.desktop"
+          cp share/pixmaps/bitcoin256.png "dist/$RELEASE_NAME/offerings.png"
+          cp contrib/install-desktop-entry.sh "dist/$RELEASE_NAME/install-desktop-entry.sh"
           ( cd "dist/$RELEASE_NAME" && sha256sum Offerings-qt Offeringsd Offerings-cli > SHA256SUMS-linux-qt5.txt )
 
           # Linux operators want tar.gz, not zip.
