@@ -300,6 +300,13 @@ void BitcoinGUI::createActions(bool fIsTestnet)
     optionsAction = new QAction(QIcon(":/icons/options"), tr("&Options..."), this);
     optionsAction->setStatusTip(tr("Modify configuration options for Offerings"));
     optionsAction->setMenuRole(QAction::PreferencesRole);
+    // Mining brings a steady stream of small payouts and mined blocks, and each one popped a
+    // desktop notice with the desktop's notification sound. Let the user turn those off.
+    notifyIncomingAction = new QAction(tr("&Notify me of incoming coins"), this);
+    notifyIncomingAction->setStatusTip(tr("Pop up a desktop notice for each incoming offering and mined block"));
+    notifyIncomingAction->setMenuRole(QAction::NoRole);
+    notifyIncomingAction->setCheckable(true);
+    notifyIncomingAction->setChecked(QSettings().value("bNotifyIncoming", true).toBool());
     if (!fIsTestnet)
         toggleHideAction = new QAction(QIcon(":/icons/bitcoin"), tr("&Show / Hide"), this);
     else
@@ -336,6 +343,7 @@ void BitcoinGUI::createActions(bool fIsTestnet)
     connect(aboutAction, SIGNAL(triggered()), this, SLOT(aboutClicked()));
     connect(aboutQtAction, SIGNAL(triggered()), qApp, SLOT(aboutQt()));
     connect(optionsAction, SIGNAL(triggered()), this, SLOT(optionsClicked()));
+    connect(notifyIncomingAction, SIGNAL(toggled(bool)), this, SLOT(notifyIncomingToggled(bool)));
     connect(toggleHideAction, SIGNAL(triggered()), this, SLOT(toggleHidden()));
     connect(showHelpMessageAction, SIGNAL(triggered()), this, SLOT(showHelpMessageClicked()));
 #ifdef ENABLE_WALLET
@@ -374,6 +382,7 @@ void BitcoinGUI::createMenuBar()
     file->addAction(verifyMessageAction);
     file->addSeparator();
     file->addAction(optionsAction);
+    file->addAction(notifyIncomingAction);
     }
     file->addAction(quitAction);
 
@@ -854,10 +863,18 @@ void BitcoinGUI::closeEvent(QCloseEvent *event)
     QMainWindow::closeEvent(event);
 }
 
+void BitcoinGUI::notifyIncomingToggled(bool on)
+{
+    QSettings().setValue("bNotifyIncoming", on);
+}
+
 #ifdef ENABLE_WALLET
 void BitcoinGUI::incomingTransaction(const QString& date, int unit, qint64 amount, const QString& type, const QString& address)
 {
-    // On new transaction, make an info balloon
+    // On new transaction, make an info balloon, unless the user switched incoming notices off
+    // (Actions > Notify me of incoming coins). Sends always show.
+    if (amount >= 0 && !notifyIncomingAction->isChecked())
+        return;
     message((amount)<0 ? tr("Sent transaction") : tr("Incoming transaction"),
              tr("Date: %1\n"
                 "Amount: %2\n"
