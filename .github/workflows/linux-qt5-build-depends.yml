@@ -185,6 +185,9 @@ jobs:
           cp share/offerings-qt.desktop "dist/$RELEASE_NAME/offerings-qt.desktop"
           cp share/pixmaps/bitcoin256.png "dist/$RELEASE_NAME/offerings.png"
           cp contrib/install-desktop-entry.sh "dist/$RELEASE_NAME/install-desktop-entry.sh"
+          # Font config the bundled fontconfig can parse; the wallet picks it up by itself.
+          mkdir -p "dist/$RELEASE_NAME/fontconfig"
+          cp share/fontconfig/fonts.conf "dist/$RELEASE_NAME/fontconfig/fonts.conf"
           ( cd "dist/$RELEASE_NAME" && sha256sum Offerings-qt Offeringsd Offerings-cli > SHA256SUMS-linux-qt5.txt )
 
           # Linux operators want tar.gz, not zip.
