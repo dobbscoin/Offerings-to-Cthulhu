@@ -89,6 +89,7 @@ private:
     QAction *receiveCoinsAction;
     QAction *optionsAction;
     QAction *toggleHideAction;
+    QAction *notifyIncomingAction;
     QAction *encryptWalletAction;
     QAction *backupWalletAction;
     QAction *changePassphraseAction;
@@ -181,6 +182,8 @@ private slots:
 #endif
     /** Show configuration dialog */
     void optionsClicked();
+    /** Remember the Actions > Notify me of incoming coins switch */
+    void notifyIncomingToggled(bool on);
     /** Show about dialog */
     void aboutClicked();
     /** Show help message dialog */
